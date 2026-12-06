@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenwood Public Library — Your Neighbourhood Library</title>
+  <meta name="description" content="Greenwood Public Library — thousands of books, quiet reading rooms, community events, and free Wi-Fi, serving Greenwood since 1983." />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Extended Tailwind configuration: custom animations & keyframes -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif']
+          },
+          keyframes: {
+            'fade-up': {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            'fade-in': {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            }
+          },
+          animation: {
+            'fade-up': 'fade-up .8s cubic-bezier(.16,1,.3,1) both',
+            'fade-in': 'fade-in 1s ease-out both'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-white text-zinc-900 antialiased overflow-x-hidden">
+
+  <!-- =========================================================
+       1. NAVIGATION — minimal sticky navbar
+  ========================================================== -->
+  <header class="sticky top-0 z-50 border-b border-zinc-100 bg-white/80 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+
+      <!-- Logo + Open Sat badge -->
+      <a href="#top" class="group flex items-center gap-2">
+        <span class="text-lg font-semibold tracking-tight text-zinc-900">Greenwood</span>
+        <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-medium text-emerald-700">Open Sat</span>
+      </a>
+
+      <!-- Links (hidden on mobile) -->
+      <nav class="hidden items-center gap-8 text-sm text-zinc-500 md:flex" aria-label="Primary">
+        <a href="#sections" class="relative transition-colors duration-300 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-zinc-900 after:transition-all after:duration-300 after:content-[''] hover:text-zinc-900 hover:after:w-full">Sections</a>
+        <a href="#gallery" class="relative transition-colors duration-300 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-zinc-900 after:transition-all after:duration-300 after:content-[''] hover:text-zinc-900 hover:after:w-full">Gallery</a>
+        <a href="#membership" class="relative transition-colors duration-300 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-zinc-900 after:transition-all after:duration-300 after:content-[''] hover:text-zinc-900 hover:after:w-full">Membership</a>
+        <a href="#events" class="relative transition-colors duration-300 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-zinc-900 after:transition-all after:duration-300 after:content-[''] hover:text-zinc-900 hover:after:w-full">Events</a>
+      </nav>
+
+      <!-- Visit Us pill -->
+      <a href="#contact" class="rounded-full border border-zinc-300 px-5 py-2 text-sm text-zinc-900 transition-colors duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white">Visit Us</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =========================================================
+         2. HERO — editorial layout
+    ========================================================== -->
+    <section class="mx-auto max-w-7xl px-5 pb-10 pt-14 sm:pt-20">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+
+        <div>
+          <h1 class="animate-fade-up text-5xl font-light leading-[1.05] tracking-tight text-zinc-900 sm:text-6xl lg:text-7xl">
+            Your Neighbourhood Library.
+          </h1>
+          <p class="mt-6 max-w-md animate-fade-up text-base leading-relaxed text-zinc-500 [animation-delay:100ms]">
+            Thousands of books, quiet reading rooms, community events, and free Wi-Fi — serving Greenwood since 1983.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-3 animate-fade-up [animation-delay:200ms]">
+            <a href="#sections" class="rounded-full bg-zinc-900 px-7 py-3.5 text-sm text-white transition-colors duration-300 hover:bg-zinc-700">Explore Collection</a>
+            <a href="#membership" class="rounded-full border border-zinc-300 px-7 py-3.5 text-sm text-zinc-900 transition-colors duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white">Join Free</a>
+          </div>
+        </div>
+
+        <!-- Large feature image with hover zoom -->
+        <div class="group overflow-hidden rounded-2xl animate-fade-in">
+          <img
+            src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=80"
+            alt="Tall library shelves filled with books"
+            class="h-72 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 sm:h-96 lg:h-[28rem]" />
+        </div>
+      </div>
+
+      <!-- 4-column stats row -->
+      <dl class="mt-16 grid grid-cols-2 border-t border-zinc-100 md:grid-cols-4">
+        <div class="border-b border-zinc-100 py-8 pr-6 md:border-b-0 md:border-r">
+          <dd class="text-3xl font-light tracking-tight text-zinc-900">12,000+</dd>
+          <dt class="mt-2 text-sm text-zinc-500">Books &amp; journals</dt>
+        </div>
+        <div class="border-b border-zinc-100 py-8 pr-6 md:border-b-0 md:border-r">
+          <dd class="text-3xl font-light tracking-tight text-zinc-900">40+</dd>
+          <dt class="mt-2 text-sm text-zinc-500">Years of service</dt>
+        </div>
+        <div class="py-8 pr-6 md:border-r">
+          <dd class="text-3xl font-light tracking-tight text-emerald-600">Free</dd>
+          <dt class="mt-2 text-sm text-zinc-500">Wi-Fi &amp; basic access</dt>
+        </div>
+        <div class="py-8 pr-6">
+          <dd class="text-3xl font-light tracking-tight text-zinc-900">6</dd>
+          <dt class="mt-2 text-sm text-zinc-500">Dedicated sections</dt>
+        </div>
+      </dl>
+    </section>
+
+    <!-- =========================================================
+         3. SECTIONS — interactive grid layout
+    ========================================================== -->
+    <section id="sections" class="mx-auto max-w-7xl px-5 py-20 sm:py-24">
+      <h2 class="text-xs uppercase tracking-[0.25em] text-zinc-500" data-reveal>Our Sections</h2>
+
+      <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+
+        <article class="group rounded-2xl bg-zinc-50 p-8 transition-colors duration-500 hover:bg-amber-50 sm:p-10" data-reveal>
+          <h3 class="text-xl font-medium tracking-tight text-zinc-900 transition-colors duration-500 group-hover:text-amber-900">Fiction &amp; Literature</h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-500 transition-colors duration-500 group-hover:text-amber-800/80">Novels, short stories, and poetry — from timeless classics to new voices.</p>
+          <a href="#gallery" class="mt-6 inline-block border-b border-zinc-300 pb-0.5 text-sm text-zinc-600 transition-colors duration-500 group-hover:border-amber-600 group-hover:text-amber-700">Browse Fiction</a>
+        </article>
+
+        <article class="group rounded-2xl bg-zinc-50 p-8 transition-colors duration-500 hover:bg-amber-50 sm:p-10" data-reveal>
+          <h3 class="text-xl font-medium tracking-tight text-zinc-900 transition-colors duration-500 group-hover:text-amber-900">Children's Corner</h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-500 transition-colors duration-500 group-hover:text-amber-800/80">Picture books, early readers, and a cozy space for young learners.</p>
+          <a href="#gallery" class="mt-6 inline-block border-b border-zinc-300 pb-0.5 text-sm text-zinc-600 transition-colors duration-500 group-hover:border-amber-600 group-hover:text-amber-700">Browse Children's</a>
+        </article>
+
+        <article class="group rounded-2xl bg-zinc-50 p-8 transition-colors duration-500 hover:bg-sky-50 sm:p-10" data-reveal>
+          <h3 class="text-xl font-medium tracking-tight text-zinc-900 transition-colors duration-500 group-hover:text-sky-900">Science &amp; Technology</h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-500 transition-colors duration-500 group-hover:text-sky-800/80">Research journals, textbooks, and STEM reference materials.</p>
+          <a href="#gallery" class="mt-6 inline-block border-b border-zinc-300 pb-0.5 text-sm text-zinc-600 transition-colors duration-500 group-hover:border-sky-600 group-hover:text-sky-700">Browse Science</a>
+        </article>
+
+        <article class="group rounded-2xl bg-zinc-50 p-8 transition-colors duration-500 hover:bg-rose-50 sm:p-10" data-reveal>
+          <h3 class="text-xl font-medium tracking-tight text-zinc-900 transition-colors duration-500 group-hover:text-rose-900">History &amp; Culture</h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-500 transition-colors duration-500 group-hover:text-rose-800/80">Local archives, world civilisations, art history, and cultural studies.</p>
+          <a href="#gallery" class="mt-6 inline-block border-b border-zinc-300 pb-0.5 text-sm text-zinc-600 transition-colors duration-500 group-hover:border-rose-600 group-hover:text-rose-700">Browse History</a>
+        </article>
+
+        <article class="group rounded-2xl bg-zinc-50 p-8 transition-colors duration-500 hover:bg-violet-50 sm:p-10" data-reveal>
+          <h3 class="text-xl font-medium tracking-tight text-zinc-900 transition-colors duration-500 group-hover:text-violet-900">Periodicals &amp; Newspapers</h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-500 transition-colors duration-500 group-hover:text-violet-800/80">Daily papers, magazines, and academic journals — current and archived.</p>
+          <a href="#gallery" class="mt-6 inline-block border-b border-zinc-300 pb-0.5 text-sm text-zinc-600 transition-colors duration-500 group-hover:border-violet-600 group-hover:text-violet-700">Browse Periodicals</a>
+        </article>
+
+        <article class="group rounded-2xl bg-zinc-50 p-8 transition-colors duration-500 hover:bg-emerald-50 sm:p-10" data-reveal>
+          <h3 class="text-xl font-medium tracking-tight text-zinc-900 transition-colors duration-500 group-hover:text-emerald-900">Digital Media Lab</h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-500 transition-colors duration-500 group-hover:text-emerald-800/80">Public computers, free printing, scanning, and online course access.</p>
+          <a href="#gallery" class="mt-6 inline-block border-b border-zinc-300 pb-0.5 text-sm text-zinc-600 transition-colors duration-500 group-hover:border-emerald-600 group-hover:text-emerald-700">Browse Digital</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. GALLERY — image grid with zoom
+    ========================================================== -->
+    <section id="gallery" class="mx-auto max-w-7xl px-5 py-20 sm:py-24">
+      <h2 class="text-xs uppercase tracking-[0.25em] text-zinc-500" data-reveal>Gallery</h2>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+
+        <article class="group" data-reveal>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80"
+              alt="Grand reading room with arched windows and wooden desks"
+              class="h-72 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 sm:h-80"
+              loading="lazy" />
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <h3 class="text-base font-medium tracking-tight text-zinc-900">The Reading Room</h3>
+            <span class="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-500">2nd Floor</span>
+          </div>
+        </article>
+
+        <article class="group" data-reveal>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://images.unsplash.com/photo-1550399105-c4db5fb85c18?auto=format&fit=crop&w=1200&q=80"
+              alt="Tall archive shelves packed with books"
+              class="h-72 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 sm:h-80"
+              loading="lazy" />
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <h3 class="text-base font-medium tracking-tight text-zinc-900">Archive Wing</h3>
+            <span class="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-500">Basement</span>
+          </div>
+        </article>
+
+        <article class="group" data-reveal>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80"
+              alt="People working on laptops at a shared table"
+              class="h-72 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 sm:h-80"
+              loading="lazy" />
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <h3 class="text-base font-medium tracking-tight text-zinc-900">Digital Media Lab</h3>
+            <span class="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-500">Ground Floor</span>
+          </div>
+        </article>
+
+        <article class="group" data-reveal>
+          <div class="overflow-hidden rounded-lg">
+            <img
+              src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1200&q=80"
+              alt="Reader browsing a bright shelf of colourful books"
+              class="h-72 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 sm:h-80"
+              loading="lazy" />
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <h3 class="text-base font-medium tracking-tight text-zinc-900">Children's Corner</h3>
+            <span class="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-500">1st Floor</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. VALUES — bento grid
+    ========================================================== -->
+    <section class="mx-auto max-w-7xl px-5 py-20 sm:py-24">
+      <h2 class="text-xs uppercase tracking-[0.25em] text-zinc-500" data-reveal>Why Greenwood</h2>
+
+      <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+
+        <!-- Large "About" span card -->
+        <div class="flex min-h-[15rem] flex-col justify-between rounded-2xl bg-slate-100 p-8 transition-colors duration-500 hover:bg-slate-200 sm:col-span-2 md:row-span-2 md:min-h-[31.5rem]" data-reveal>
+          <span class="text-xs uppercase tracking-[0.2em] text-slate-600">About</span>
+          <div>
+            <p class="text-3xl font-light uppercase leading-snug tracking-tight text-slate-950 sm:text-4xl">A place for everyone.</p>
+            <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-600">Greenwood Public Library has served this community for over forty years — free, open, and welcoming to all.</p>
+          </div>
+        </div>
+
+        <div class="flex min-h-[15rem] flex-col justify-between rounded-2xl bg-emerald-100 p-8 transition-colors duration-500 hover:bg-emerald-200" data-reveal>
+          <span class="text-xs uppercase tracking-[0.2em] text-emerald-800">Community</span>
+          <p class="text-2xl font-light uppercase leading-snug tracking-tight text-emerald-950">Open doors, open minds.</p>
+        </div>
+
+        <div class="flex min-h-[15rem] flex-col justify-between rounded-2xl bg-amber-100 p-8 transition-colors duration-500 hover:bg-amber-200" data-reveal>
+          <span class="text-xs uppercase tracking-[0.2em] text-amber-800">40+ Years</span>
+          <p class="text-2xl font-light uppercase leading-snug tracking-tight text-amber-950">Trusted by generations.</p>
+        </div>
+
+        <div class="flex min-h-[15rem] flex-col justify-between rounded-2xl bg-rose-100 p-8 transition-colors duration-500 hover:bg-rose-200" data-reveal>
+          <span class="text-xs uppercase tracking-[0.2em] text-rose-800">Events</span>
+          <p class="text-2xl font-light uppercase leading-snug tracking-tight text-rose-950">Learn beyond books.</p>
+        </div>
+
+        <div class="flex min-h-[15rem] flex-col justify-between rounded-2xl bg-violet-100 p-8 transition-colors duration-500 hover:bg-violet-200" data-reveal>
+          <span class="text-xs uppercase tracking-[0.2em] text-violet-800">Digital</span>
+          <p class="text-2xl font-light uppercase leading-snug tracking-tight text-violet-950">E-books, Wi-Fi, &amp; computers.</p>
+        </div>
+
+        <div class="flex min-h-[15rem] flex-col justify-between rounded-2xl bg-zinc-100 p-8 transition-colors duration-500 hover:bg-zinc-200" data-reveal>
+          <span class="text-xs uppercase tracking-[0.2em] text-zinc-600">Access</span>
+          <p class="text-2xl font-light uppercase leading-snug tracking-tight text-zinc-900">No barriers to knowledge.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. ABOUT — editorial text columns
+    ========================================================== -->
+    <section id="about" class="mx-auto max-w-5xl px-5 py-20 text-center sm:py-24">
+      <h2 class="max-w-3xl text-3xl font-light leading-[1.15] tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl" data-reveal>
+        More than a building full of books — a home for curious minds.
+      </h2>
+
+      <div class="mx-auto mt-10 max-w-3xl columns-1 gap-10 text-left text-sm leading-relaxed text-zinc-500 sm:columns-2" data-reveal>
+        <p class="mb-6">
+          Greenwood Public Library has been at the heart of this community since 1983. We believe
+          everyone deserves free access to knowledge, regardless of age, income, or background. Our
+          six sections cover everything from fiction to digital media.
+        </p>
+        <p>
+          Beyond books, we host weekly events — reading challenges for children, book clubs, digital
+          literacy workshops, and author meets. Our study rooms, free Wi-Fi, and welcoming staff make
+          Greenwood a place people come back to, year after year.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. MEMBERSHIP — image header cards
+    ========================================================== -->
+    <section id="membership" class="mx-auto max-w-7xl px-5 py-20 sm:py-24">
+      <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-zinc-500">Membership</p>
+          <h2 class="mt-3 text-3xl font-normal tracking-tight text-zinc-900 sm:text-4xl">Join the Library</h2>
+        </div>
+        <a href="#contact" class="rounded-full border border-zinc-300 px-5 py-2 text-sm text-zinc-900 transition-colors duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white">Sign Up</a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+
+        <!-- Intro info card -->
+        <div class="flex flex-col justify-between rounded-2xl bg-emerald-50 p-8 transition-colors duration-500 hover:bg-emerald-100" data-reveal>
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-emerald-700">Choose a plan</span>
+            <p class="mt-6 text-2xl font-light leading-snug tracking-tight text-zinc-900">Everyone is welcome here.</p>
+            <p class="mt-4 text-sm leading-relaxed text-zinc-600">Membership unlocks borrowing, study rooms, and priority events.</p>
+          </div>
+          <a href="#contact" class="mt-10 inline-block rounded-full bg-zinc-900 px-6 py-3 text-center text-sm text-white transition-colors duration-300 hover:bg-zinc-700">Learn More</a>
+        </div>
+
+        <!-- Basic -->
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-500 hover:shadow-lg" data-reveal>
+          <div class="overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80"
+              alt="Open books stacked on a desk"
+              class="h-40 w-full brightness-95 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" />
+          </div>
+          <div class="flex flex-1 flex-col p-7">
+            <h3 class="text-lg font-medium tracking-tight text-zinc-900">Basic</h3>
+            <p class="mt-3 text-3xl font-light tracking-tight text-zinc-900">Free</p>
+            <p class="mt-4 text-sm text-zinc-500">3 books · Reading rooms · Wi-Fi</p>
+            <a href="#contact" class="mt-8 rounded-full border border-zinc-300 px-6 py-3 text-center text-sm text-zinc-900 transition-colors duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white">Join Free</a>
+          </div>
+        </article>
+
+        <!-- Student (Popular) -->
+        <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-900 bg-white transition-all duration-500 hover:shadow-lg" data-reveal>
+          <span class="absolute right-4 top-4 z-10 rounded-full bg-zinc-900 px-3 py-1 text-xs text-white">Popular</span>
+          <div class="overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+              alt="Students studying together with laptops and notebooks"
+              class="h-40 w-full brightness-95 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" />
+          </div>
+          <div class="flex flex-1 flex-col p-7">
+            <h3 class="text-lg font-medium tracking-tight text-zinc-900">Student</h3>
+            <p class="mt-3 text-3xl font-light tracking-tight text-zinc-900">₹200<span class="text-sm text-zinc-500">/yr</span></p>
+            <p class="mt-4 text-sm text-zinc-500">8 books · Digital catalogue · Study rooms</p>
+            <a href="#contact" class="mt-8 rounded-full bg-zinc-900 px-6 py-3 text-center text-sm text-white transition-colors duration-300 hover:bg-zinc-700">Join Now</a>
+          </div>
+        </article>
+
+        <!-- Family -->
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all duration-500 hover:shadow-lg" data-reveal>
+          <div class="overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80"
+              alt="Colourful book spines on a shelf"
+              class="h-40 w-full brightness-95 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" />
+          </div>
+          <div class="flex flex-1 flex-col p-7">
+            <h3 class="text-lg font-medium tracking-tight text-zinc-900">Family</h3>
+            <p class="mt-3 text-3xl font-light tracking-tight text-zinc-900">₹500<span class="text-sm text-zinc-500">/yr</span></p>
+            <p class="mt-4 text-sm text-zinc-500">15 books · All benefits · Priority events</p>
+            <a href="#contact" class="mt-8 rounded-full border border-zinc-300 px-6 py-3 text-center text-sm text-zinc-900 transition-colors duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white">Join Now</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. TESTIMONIAL — grayscale-to-color avatar
+    ========================================================== -->
+    <section class="mx-auto max-w-4xl px-5 py-16">
+      <div class="border-t border-zinc-100 pt-16" data-reveal>
+        <figure class="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+          <img
+            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+            alt="Portrait of Meera Desai"
+            class="h-14 w-14 shrink-0 rounded-full object-cover grayscale transition-all duration-500 hover:scale-105 hover:grayscale-0"
+            loading="lazy" />
+          <div>
+            <blockquote class="text-lg font-light leading-relaxed tracking-tight text-zinc-900 sm:text-xl">
+              “Greenwood has been my second home for fifteen years — it's where I learned to love reading.”
+            </blockquote>
+            <figcaption class="mt-4 text-sm text-zinc-500">— Meera Desai, volunteer at the children's section</figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. CONTACT CTA — tinted block
+    ========================================================== -->
+    <section id="contact" class="mx-auto max-w-7xl px-5 py-16">
+      <div class="rounded-2xl bg-emerald-50 px-8 py-14 transition-colors duration-500 hover:bg-emerald-100 sm:px-12" data-reveal>
+        <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-emerald-700">Visit Us</p>
+            <h2 class="mt-4 max-w-xl text-3xl font-light leading-[1.15] tracking-tight text-zinc-900 sm:text-4xl">
+              42 Elm Street, Greenwood.
+            </h2>
+            <p class="mt-5 max-w-md text-sm leading-relaxed text-zinc-600">
+              Open Mon–Fri 8am–7pm and Sat 9am–4pm. Closed on public holidays. Step-free entrance and
+              accessible restrooms on the ground floor.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://maps.google.com/?q=42+Elm+Street+Greenwood" target="_blank" rel="noopener" class="rounded-full bg-zinc-900 px-7 py-3.5 text-sm text-white transition-colors duration-300 hover:bg-zinc-700">Get Directions</a>
+            <a href="mailto:hello@greenwoodlibrary.org" class="rounded-full border border-zinc-300 px-7 py-3.5 text-sm text-zinc-900 transition-colors duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white">Email Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. EVENTS — blog style grid
+    ========================================================== -->
+    <section id="events" class="mx-auto max-w-7xl px-5 py-20 sm:py-24">
+      <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-zinc-500">Events</p>
+          <h2 class="mt-3 text-3xl font-normal tracking-tight text-zinc-900 sm:text-4xl">What's Coming Up</h2>
+        </div>
+        <a href="#contact" class="rounded-full border border-zinc-300 px-5 py-2 text-sm text-zinc-900 transition-colors duration-300 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white">All Events</a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+        <article class="group" data-reveal>
+          <div class="overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
+              alt="Stack of books with an apple and alphabet blocks"
+              class="h-48 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" />
+          </div>
+          <h3 class="mt-4 text-sm leading-snug tracking-tight text-zinc-900">Summer Reading Challenge — open to children aged 6–14</h3>
+          <p class="mt-2 text-xs text-zinc-500">5 Aug 2026</p>
+        </article>
+
+        <article class="group" data-reveal>
+          <div class="overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80"
+              alt="Colourful rows of book spines on shelves"
+              class="h-48 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" />
+          </div>
+          <h3 class="mt-4 text-sm leading-snug tracking-tight text-zinc-900">Book Club: Discussing <em class="font-normal">The God of Small Things</em></h3>
+          <p class="mt-2 text-xs text-zinc-500">10 Aug 2026</p>
+        </article>
+
+        <article class="group" data-reveal>
+          <div class="overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"
+              alt="Person pointing at a laptop screen during a workshop"
+              class="h-48 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" />
+          </div>
+          <h3 class="mt-4 text-sm leading-snug tracking-tight text-zinc-900">Digital Literacy Workshop — free, no registration needed</h3>
+          <p class="mt-2 text-xs text-zinc-500">18 Aug 2026</p>
+        </article>
+
+        <article class="group" data-reveal>
+          <div class="overflow-hidden rounded-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
+              alt="Open book, coffee cup and glasses on a light desk"
+              class="h-48 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" />
+          </div>
+          <h3 class="mt-4 text-sm leading-snug tracking-tight text-zinc-900">Author Meet: Priya Sharma — Q&amp;A and book signing</h3>
+          <p class="mt-2 text-xs text-zinc-500">25 Aug 2026</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       11. FOOTER — multi-column
+  ========================================================== -->
+  <footer class="border-t border-zinc-100">
+    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-5 py-16 md:grid-cols-4">
+
+      <!-- Brand -->
+      <div class="col-span-2 md:col-span-1">
+        <p class="text-lg font-semibold tracking-tight text-zinc-900">Greenwood</p>
+        <div class="mt-6 flex items-center gap-3">
+          <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-xs text-zinc-600 transition-colors duration-300 hover:bg-zinc-900 hover:text-white">Fb<span class="sr-only"> on Facebook</span></a>
+          <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-xs text-zinc-600 transition-colors duration-300 hover:bg-zinc-900 hover:text-white">Ig<span class="sr-only"> on Instagram</span></a>
+          <a href="#" class="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-xs text-zinc-600 transition-colors duration-300 hover:bg-zinc-900 hover:text-white">Tw<span class="sr-only"> on Twitter</span></a>
+        </div>
+      </div>
+
+      <!-- Pages -->
+      <div>
+        <p class="text-sm font-medium text-zinc-900">Pages</p>
+        <ul class="mt-5 space-y-3 text-sm text-zinc-500">
+          <li><a href="#top" class="transition-colors duration-300 hover:text-zinc-900">Home</a></li>
+          <li><a href="#sections" class="transition-colors duration-300 hover:text-zinc-900">Sections</a></li>
+          <li><a href="#membership" class="transition-colors duration-300 hover:text-zinc-900">Membership</a></li>
+          <li><a href="#events" class="transition-colors duration-300 hover:text-zinc-900">Events</a></li>
+          <li><a href="#contact" class="transition-colors duration-300 hover:text-zinc-900">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Sections -->
+      <div>
+        <p class="text-sm font-medium text-zinc-900">Sections</p>
+        <ul class="mt-5 space-y-3 text-sm text-zinc-500">
+          <li><a href="#sections" class="transition-colors duration-300 hover:text-zinc-900">Fiction</a></li>
+          <li><a href="#sections" class="transition-colors duration-300 hover:text-zinc-900">Children's</a></li>
+          <li><a href="#sections" class="transition-colors duration-300 hover:text-zinc-900">Science</a></li>
+          <li><a href="#sections" class="transition-colors duration-300 hover:text-zinc-900">History</a></li>
+          <li><a href="#sections" class="transition-colors duration-300 hover:text-zinc-900">Periodicals</a></li>
+          <li><a href="#sections" class="transition-colors duration-300 hover:text-zinc-900">Digital Lab</a></li>
+        </ul>
+      </div>
+
+      <!-- Details -->
+      <div>
+        <p class="text-sm font-medium text-zinc-900">Details</p>
+        <ul class="mt-5 space-y-3 text-sm text-zinc-500">
+          <li>42 Elm Street</li>
+          <li><a href="tel:+15550123456" class="transition-colors duration-300 hover:text-zinc-900">(555) 012-3456</a></li>
+          <li><a href="mailto:hello@greenwoodlibrary.org" class="transition-colors duration-300 hover:text-zinc-900">hello@greenwoodlibrary.org</a></li>
+          <li>Mon–Fri 8am–7pm</li>
+          <li>Sat 9am–4pm</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-zinc-100">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-zinc-500 sm:flex-row">
+        <p>© 2026 Greenwood Public Library</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="transition-colors duration-300 hover:text-zinc-900">Privacy</a>
+          <a href="#" class="transition-colors duration-300 hover:text-zinc-900">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Staggered scroll-triggered entry animations (no custom CSS — utilities only) -->
+  <script>
+    (function () {
+      var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+
+      /* Start hidden (JS-applied, so no-JS users still see everything) */
+      els.forEach(function (el) { el.classList.add('opacity-0'); });
+
+      function reveal(el) {
+        if (el.classList.contains('is-revealed')) return;
+        el.classList.add('is-revealed');
+        el.classList.remove('opacity-0');
+
+        /* Stagger: delay grows with the element's position among its
+           revealing siblings, capped so nothing waits too long */
+        var i = 0, sib = el.previousElementSibling;
+        while (sib) {
+          if (sib.hasAttribute && sib.hasAttribute('data-reveal')) i++;
+          sib = sib.previousElementSibling;
+        }
+        el.style.animationDelay = Math.min(i * 80, 400) + 'ms';
+
+        el.classList.add('animate-fade-up');
+      }
+
+      /* Safety net: reveal anything at or above the viewport (handles fast scrolling) */
+      function check() {
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        els.forEach(function (el) {
+          if (el.classList.contains('is-revealed')) return;
+          if (el.getBoundingClientRect().top < vh * 0.9) reveal(el);
+        });
+      }
+
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { check(); ticking = false; });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) reveal(entry.target);
+          });
+        }, { threshold: 0.1 });
+        els.forEach(function (el) { io.observe(el); });
+      }
+
+      check();
+      window.addEventListener('load', check);
+    })();
+  </script>
+
+</body>
+</html>
